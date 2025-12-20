@@ -5,7 +5,7 @@ import TodoContext from './TodoContext';
 export default function TodoProvider({children}){
     
     const [todoList , setTodoList] = useState(() => {
-        const savedTodos = localStorage.getItem('todos');
+        const savedTodos = localStorage.getItem('todos')
         return savedTodos? 
             JSON.parse(savedTodos) : []
         }        
@@ -74,9 +74,9 @@ export default function TodoProvider({children}){
 
     useEffect(() => {
         
-        localStorage.setItem('todos', JSON.stringify(todoList));
+        localStorage.setItem('todos', JSON.stringify(todoList))
     
-    }, [todoList]);
+    }, [todoList])
     
     return (
         <TodoContext.Provider value={{ todoList : filteredTodos, setTodoList, addTodo , toggleTodo , setFilter , deleteTodo , editTodo , filter, fullList: todoList ,clearCompleted}}>
