@@ -1,10 +1,15 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import TodoContext from './TodoContext';
 
 export default function TodoProvider({children}){
     
-    const [todoList , setTodoList] = useState([])
+    const [todoList , setTodoList] = useState(() => {
+        const savedTodos = localStorage.getItem('todos');
+        return savedTodos? 
+            JSON.parse(savedTodos) : []
+        }        
+    )
     const [id , setId] = useState(0)
     const [filter , setFilter] = useState('all')
   
@@ -65,6 +70,13 @@ export default function TodoProvider({children}){
             )
         )
     }
+
+
+    useEffect(() => {
+        
+        localStorage.setItem('todos', JSON.stringify(todoList));
+    
+    }, [todoList]);
     
     return (
         <TodoContext.Provider value={{ todoList : filteredTodos, setTodoList, addTodo , toggleTodo , setFilter , deleteTodo , editTodo , filter, fullList: todoList ,clearCompleted}}>
