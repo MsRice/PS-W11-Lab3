@@ -57,10 +57,17 @@ export default function TodoProvider({children}){
         )
 
     }
-    // const clearCompleted = (text) =>{}
+    
+    const clearCompleted = () =>{
+        setTodoList(prev =>
+            prev.filter( todo =>
+                !todo.completed
+            )
+        )
+    }
     
     return (
-        <TodoContext.Provider value={{ todoList : filteredTodos, setTodoList, addTodo , toggleTodo , setFilter , deleteTodo , editTodo}}>
+        <TodoContext.Provider value={{ todoList : filteredTodos, setTodoList, addTodo , toggleTodo , setFilter , deleteTodo , editTodo , filter, fullList: todoList ,clearCompleted}}>
             {children}
         </TodoContext.Provider>
     );

@@ -10,7 +10,6 @@ const TodoInput = () => {
     function handleSubmit(e){
         e.preventDefault()
         if(!todoText.trim()) return
-        console.log(todoText)
         addTodo(todoText)
         setTodoText('')
     }

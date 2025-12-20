@@ -5,10 +5,13 @@ import { FaRegTrashCan } from "react-icons/fa6";
 
 const TodoList = () => {
 
-    const {todoList, toggleTodo ,deleteTodo , editTodo} = useContext(TodoContext)
+    const {todoList, toggleTodo ,deleteTodo , editTodo , filter ,fullList , clearCompleted} = useContext(TodoContext)
 
     const [editingId, setEditingId] = useState(null);
     const [editText, setEditText] = useState('');
+
+    const countCompleted = fullList.filter(todo => todo.completed).length;
+    const countActive = fullList.filter(todo => !todo.completed).length;
 
     const handleCompletion = (id) => {
       toggleTodo(id)
@@ -28,17 +31,25 @@ const TodoList = () => {
     }
 
     return (
+        <div className='todos--container'>
         <div className='todos--wrapper'>
-        {
+        {todoList.length === 0 ? (
+            <div>
+                {filter ==='all' && <p>No todos yet. Add one above 👆</p>}
+                {filter ==='active' && <p>No active todos. Well done! 🎉</p>}
+                {filter ==='completed' && <p>No completed todos yet.</p>}
+            </div>  
 
+         ): ( 
             todoList.map(el => (
                 <div className='todo--wrapper' key={el.id}>
 
                     {editingId === el.id ? (
-                            <form onSubmit={handleEditSubmit}>
+                            <form className='todo--edit' onSubmit={handleEditSubmit}>
                                 <input
                                     type="text"
                                     value={editText}
+                                    className='edit-input'
                                     onChange={(e) => setEditText(e.target.value)}
                                     autoFocus
                                 />
@@ -69,19 +80,31 @@ const TodoList = () => {
                 </div>
             ))
             
+        ) 
         }
-        <div >
+        </div>
+        <div className='state--container'>
 
-            {todoList.length === 0 ? (
-                <p>No todos yet. Add one above 👆</p>
-            ) : (
-                
-                <div>
-                    <p>{todoList.length} items left</p>
+            {fullList.length !== 0  && (
+            
+           
+                <div className='state--wrapper'>
+                    <div>
+                        
+                        <p>{countActive} items left</p>
+
+                    </div>
+                    
+                    <div>
+                        <a onClick={clearCompleted}> Clear Completed ({countCompleted})</a>
+
+                    </div>
                 </div>
-            )}
+                ) 
+            }
         </div>
         </div>
+
     );
 }
 
