@@ -1,44 +1,28 @@
-import React, { useState } from 'react';
+import React, { useContext } from 'react';
+import TodoInput from './components/TodoInput';
+import TodoList from './components/TodoList';
+import TodoItem from './components/TodoItem';
+import TodoProvider from './contexts/todo/TodoProvider';
+import ThemeContext from './contexts/theme/ThemeContext';
 
 const App = () => {
 
-  const [taskText , setTaskText] = useState("")
-  const [todoList , setTodoList] = useState([])
-
-  const submitForm = (e) => {
-    e.preventDefault()
-    console.log(taskText)
-    setTodoList((list) =>[...list , {
-      id : 1,
-      text: taskText
-    }])
-  }
-
+  const {theme ,toggleTheme} = useContext(ThemeContext)
+  console.log(theme)
   return (
-    <div>
-      <div>
-        
-      <h1>
-        Todo App
-      </h1>
-      <button>switch to light mode</button>
-      </div>
-      <div>
-        <form onSubmit={submitForm}>
-          <input type="text" placeholder="What needs to be done" id="" 
-          onChange={(e) => setTaskText(e.target.value)}/>
-          <button type='submit'>Add Todo</button>
-        </form>
-        
-        <ul>
-          {todoList.map(todo =>(
-            <li key={todo.id}>{todo.text}</li>
-          ))}
-        </ul>
-        <div>
-         <button>All</button>
-         <button>Active</button>
-         <button>Completed</button> 
+
+    <div className={`container container-${theme}`}>
+      <div className='card'>
+        <div className='title'>
+          <h1>
+            Todo App
+          </h1>
+          <button onClick={toggleTheme}>switch to {theme} mode</button>
+        </div>
+        <div className='sub-card'>
+          <TodoInput />
+          <TodoItem />
+          <TodoList />
         </div>
       </div>
     </div>
